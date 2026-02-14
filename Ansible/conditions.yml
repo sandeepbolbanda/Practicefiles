@@ -1,0 +1,12 @@
+---
+- hosts: demo
+  user: ansible
+  become: yes
+  connection: ssh
+  tasks
+    - name: install apache on Ubuntu
+      command: apt-get -y install apache2
+      when: ansible_os_family == "Debian"
+    - name: install httpd on RedHat
+      command: yum insatll httpd -y
+      when: ansible_os_family == "RedHat"

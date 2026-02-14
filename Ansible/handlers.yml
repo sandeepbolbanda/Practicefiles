@@ -1,0 +1,12 @@
+---
+- hosts: demo
+  users: ansible
+  become: yes
+  connection: ssh
+  task:
+    - name: installed httpd
+      action: yum name=httpd state=present
+      notify: Installed httpd
+  handlers: 
+    - name: Installed httpd
+      action: service name=httpd state=restarted

@@ -1,0 +1,58 @@
+---
+  - name: update the web servers 
+    hosts: webservers
+    remote_user: root
+    tasks: 
+      - name: upadate http on web servers
+        ansible.builtin.yum:
+          name: http
+          state: latest
+      - name: write the http config file
+        ansible.builtin.template:
+          src: /src/httpd.congf
+          dest: /dest/httpd.conf
+  - name: upadte database
+    hosts: dbservers
+    resmote_user: root
+    tasks:
+      - name: ensure database serices are upto date 
+        ansible.builtin.yum:
+          name: postgress
+          state: latest
+      - name: ensure service is started
+        ansible.builtin.service:
+          name: postgress
+          state: started
+
+
+########### if path is available install custome package 
+
+- name: Install custome package
+  yum: 
+    name: custome package
+    state: present
+  when: ansible.builtin.stat(path='/etc/ngnix.cnnf').stat.exists
+
+
+
+- name: upgarde all latest package
+  yum: 
+    name: 
+      - httpd
+      - git
+      - vim
+    state: latest 
+
+
+#### check list packges are installed
+
+- name: list insattled packages are
+  debug: 
+    msg: "{ item } is already installed "
+  loop: 
+    - httpd
+    - git
+    - vim
+  when: item is ansible_facts.packages
+
+

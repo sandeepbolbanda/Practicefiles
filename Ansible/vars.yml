@@ -1,0 +1,10 @@
+---
+- hosts: demo
+  users: ansible
+  become: yes
+  connection: ssh
+  vars:
+    pkgname: httpd
+  task:
+    - name: installing httpd
+      action: yum name="{{pkgname}}" state=installed
